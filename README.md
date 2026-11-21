@@ -1,6 +1,6 @@
 # Shiptrail MCP
 
-Live AIS ship tracking for AI agents: any vessel, the ships near any place, port arrivals and trends at sea. Find any vessel by name, MMSI or IMO, read her position, voyage, particulars and photo, where she has been over the last 90 days and the ports she called at, and read any port's arrivals and departures.
+Live AIS ship tracking for AI agents: any vessel, the ships near any place, port arrivals and trends at sea. Find any vessel by name (typed in Latin letters, Japanese kana, Korean hangul, Cyrillic or Greek), MMSI or IMO, read her position, voyage, particulars and photo, where she has been over the last 90 days and the ports she called at, and read any port's arrivals and departures.
 
 Shiptrail is a free live map of ships at [shiptrail.io](https://shiptrail.io), built from AIS broadcasts heard by receivers near coasts. This is a hosted remote MCP server: there is nothing to install or run.
 
@@ -23,7 +23,7 @@ All tools are read-only. Each returns a plain-language sentence plus structured 
 
 | Tool | What it does |
 |---|---|
-| `search_ships` | Find a ship by name, MMSI or IMO |
+| `search_ships` | Find a ship by name, MMSI or IMO; a name may be in Latin letters, Japanese kana, Korean hangul, Cyrillic or Greek, searched by its Latin spelling (`readAs`) |
 | `get_ship` | Read one ship by MMSI: position, voyage, particulars, photo |
 | `search_ports` | Find a port by name or UN/LOCODE |
 | `get_port` | Read a port's arrivals and departures |
