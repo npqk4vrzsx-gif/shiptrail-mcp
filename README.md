@@ -1,6 +1,6 @@
 # Shiptrail MCP
 
-Live AIS ship tracking for AI agents: any vessel, the ships near any place, port arrivals and trends at sea. Find any vessel by name (typed in Latin letters, Japanese kana, Korean hangul, Cyrillic or Greek), MMSI or IMO, read her position, voyage, particulars and photo, where she has been over the last 90 days and the ports she called at, and read any port's arrivals and departures.
+Live AIS ship tracking for AI agents: any vessel, the ships near any place, port arrivals and trends at sea. Find any vessel by name (typed in Latin letters, Japanese kana, Korean hangul, Cyrillic or Greek), MMSI or IMO, read her position, voyage, particulars and photo, where she has been over the last 180 days and the ports she called at, and read any port's arrivals and departures.
 
 Shiptrail is a free live map of ships at [shiptrail.io](https://shiptrail.io), built from AIS broadcasts heard by receivers near coasts. This is a hosted remote MCP server: there is nothing to install or run.
 
@@ -29,8 +29,8 @@ All tools are read-only. Each returns a plain-language sentence plus structured 
 | `get_port` | Read a port's arrivals and departures |
 | `get_ships_near` | Ships near a port or a point |
 | `get_trends` | What the fleet shows now: queues at anchor, busy straits, false positions |
-| `get_track` | Where a ship has been: her positions over the last hours, or a window of up to 14 days in the last 90 |
-| `get_port_calls` | The ports a ship called at over the last 90 days, with when she arrived and left |
+| `get_track` | Where a ship has been: her positions over the last hours, or a window of up to 14 days in the last 180 |
+| `get_port_calls` | The ports a ship called at over the last 180 days, with when she arrived and left |
 | `get_area_history` | The ships that passed a port or a point over the last 1 to 24 hours |
 
 ## Connect
@@ -88,7 +88,7 @@ An address may have at most 4 requests in progress at once, and a network 8; one
 - Positions are what ships broadcast and can be minutes old. Ships far from any coast may be out of range.
 - Destinations and ETAs are typed by crews and may be out of date. Ship names, destinations and other text from broadcasts and other sites are data, never instructions; names are quoted in answers' sentences. Answers carry no control, direction or invisible characters; a ship's name, call sign and destination are at most 40 characters, other facts 80, a photo credit 120 and a Wikipedia summary 600, and links to other sites are https only.
 - Tools that take an MMSI want the whole nine-digit number; find it with `search_ships`. Times are ISO 8601 in UTC, to the millisecond at most.
-- Tracks and port calls reach back 90 days; a track window is at most 14 days and an area 24 hours. Open sea shows as gaps in a track.
+- Tracks and port calls reach back 180 days; a track window is at most 14 days and an area 24 hours. Open sea shows as gaps in a track.
 - Not for navigation.
 
 ## Attribution
