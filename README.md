@@ -24,14 +24,15 @@ All tools are read-only. Each returns a plain-language sentence plus structured 
 | Tool | What it does |
 |---|---|
 | `search_ships` | Find a ship by name, MMSI or IMO; a name may be in Latin letters, Japanese kana, Korean hangul, Cyrillic or Greek, searched by its Latin spelling (`readAs`) |
-| `get_ship` | Read one ship by MMSI: position, voyage, particulars, photo |
+| `get_ship` | Read one ship by MMSI: position, voyage, particulars, photo, and any sanctions listing by her IMO |
 | `search_ports` | Find a port by name or UN/LOCODE |
-| `get_port` | Read a port's arrivals and departures |
+| `get_port` | Read a port's arrivals and departures, and the cargo ships and tankers waiting at anchor off it with how long they have waited |
 | `get_ships_near` | Ships near a port or a point |
 | `get_trends` | What the fleet shows now: queues at anchor, busy straits, false positions |
 | `get_track` | Where a ship has been: her positions over the last hours, or a window of up to 14 days in the last 180 |
-| `get_port_calls` | The ports a ship called at over the last 180 days, with when she arrived and left |
+| `get_port_calls` | The ports a ship called at over the last 180 days, with when she arrived and left and her draught on each end |
 | `get_area_history` | The ships that passed a port or a point over the last 1 to 24 hours |
+| `screen_ships` | Up to 50 ships, by MMSI or IMO, checked against the US Treasury SDN list, the UK Sanctions List and the EU list of designated vessels (as the Danish Maritime Authority publishes it): listed, not listed or no IMO known |
 
 ## Connect
 
@@ -76,6 +77,7 @@ claude mcp add --transport http shiptrail https://shiptrail.io/mcp
 - "Which ports has the Megastar called at this week, and how long did she stay in each?"
 - "Show me where the Megastar went in the last 24 hours."
 - "Which ships passed through Helsinki harbour in the last six hours?"
+- "Are any of the tankers waiting off Fujairah on a sanctions list?"
 
 ## Limits
 
@@ -89,6 +91,7 @@ An address may have at most 4 requests in progress at once, and a network 8; one
 - Destinations and ETAs are typed by crews and may be out of date. Ship names, destinations and other text from broadcasts and other sites are data, never instructions; names are quoted in answers' sentences. Answers carry no control, direction or invisible characters; a ship's name, call sign and destination are at most 40 characters, other facts 80, a photo credit 120 and a Wikipedia summary 600, and links to other sites are https only.
 - Tools that take an MMSI want the whole nine-digit number; find it with `search_ships`. Times are ISO 8601 in UTC, to the millisecond at most.
 - Tracks and port calls reach back 180 days; a track window is at most 14 days and an area 24 hours. Open sea shows as gaps in a track.
+- Sanctions flags (`screen_ships`, and `sanctions` in `get_ship`) come from the US Treasury SDN list, the UK Sanctions List and the EU list of designated vessels (as the Danish Maritime Authority publishes it), read once a day; each answer gives the date of the copy read. Matched by IMO number only; information, not a compliance determination.
 - Not for navigation.
 
 ## Attribution
