@@ -98,7 +98,7 @@ An address may have at most 4 requests in progress at once, and a network 8; one
 
 Credit Shiptrail wherever answers are used, for example "Data: Shiptrail, shiptrail.io", next to the ship's or port's link.
 
-AIS data sources: AISStream; Fintraffic / digitraffic.fi (CC 4.0 BY); BarentsWatch, collected by the Norwegian Coastal Administration (NLOD 2.0); Open Waters AIS.
+AIS data sources: AISStream; Source: Fintraffic / digitraffic.fi, license CC 4.0 BY; Data delivered by BarentsWatch, collected by the Norwegian Coastal Administration, under the Norwegian Licence for Open Government Data (NLOD) 2.0; Data: AISHub contributors; Open Waters AIS; Data: AIS-catcher community.
 
 ## Terms
 
